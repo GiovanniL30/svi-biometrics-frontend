@@ -1,0 +1,12 @@
+div[role="dialog"] {
+  background-image: none !important;
+  backdrop-filter: blur(1.5px) !important;
+}
+
+div[role="dialog"] > button.absolute.right-3.top-3 {
+  display: none !important;
+}
+
+.glass-input {
+  --color-foreground: #fff;
+}
