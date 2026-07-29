@@ -1,67 +1,51 @@
-import { Button } from "@glinui/ui";
-import { useState } from "react";
 import image2 from "./assets/image2.svg";
 import FaceCaptureAndLiveness from "./components/FaceCaptureAndLiveness";
 import IdentityDetails from "./components/IdentityDetails";
 import ReviewAndConsent from "./components/ReviewAndConsent";
+import AppButton from "./components/ui/button";
 import GlassModal from "./components/ui/modal";
 import VerficationLoading from "./components/VerficationLoading";
 import Failed from "./components/verification-result/Failed";
 import Sucess from "./components/verification-result/Sucess";
+import {
+  useVerificationStore,
+  type VerificationScreen,
+} from "./store/verification-store";
 
-type Screens = "identity" | "review_consent" | "faceCapture" | "loading" | "success" | "failed";
-
-const renderScreen = (screen: Screens) => {
-  switch (screen) {
-    case "identity":
-      return <IdentityDetails />;
-    case "review_consent":
-      return <ReviewAndConsent />;
-    case "faceCapture":
-      return <FaceCaptureAndLiveness />;
-    case "loading":
-      return <VerficationLoading />;
-    case "success":
-      return <Sucess />;
-    case "failed":
-      return <Failed />;
-  }
+const screens: Record<VerificationScreen, React.ReactNode> = {
+  identity: <IdentityDetails />,
+  review_consent: <ReviewAndConsent />,
+  face_capture: <FaceCaptureAndLiveness />,
+  loading: <VerficationLoading />,
+  success: <Sucess />,
+  failed: <Failed />,
 };
 
 const App = () => {
-  const [open, setOpen] = useState(false);
-  const [screen, setScreen] = useState<Screens>("identity");
-
-  const resetFlow = () => {
-    setScreen("identity");
-  };
+  const { isOpen, screen, setOpen, reset } = useVerificationStore();
 
   const handleOpenChange = (nextOpen: boolean) => {
-    setOpen(nextOpen);
-
-    if (!nextOpen) {
-      resetFlow();
+    if (nextOpen) {
+      setOpen(true);
+      return;
     }
+
+    reset();
   };
 
-  /**
-   * Manage state globally to render each screen properly because ung modal iisa lng parang na
-   * chachange content lng siya (zustad), para each file nag hahandle and each file nalng mag next
-   * ng step
-   *
-   * ung design :>><<<<<: (adjust nlng HAHAH)
-   */
   return (
     <main
-      className="flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat p-10"
+      className="flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat p-4 sm:p-10"
       style={{ backgroundImage: `url(${image2})` }}
     >
       <GlassModal
-        trigger={<Button>Open verification</Button>}
-        open={open}
+        trigger={isOpen ? undefined : <AppButton>Open verification</AppButton>}
+        open={isOpen}
         onOpenChange={handleOpenChange}
+        hideFooter
+        contentClassName="w-[min(92vw,56rem)]! max-w-none! p-6! sm:p-8!"
       >
-        {renderScreen(screen)}
+        {screens[screen]}
       </GlassModal>
     </main>
   );

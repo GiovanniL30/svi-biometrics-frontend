@@ -6,6 +6,7 @@ import {
   ModalTitle,
   ModalTrigger,
 } from "@glinui/ui";
+import clsx from "clsx";
 import type { ReactNode } from "react";
 import AppButton from "./button";
 
@@ -21,6 +22,7 @@ interface ModalProps {
   submitLabel?: string;
   cancelLabel?: string;
   hideFooter?: boolean;
+  contentClassName?: string;
 }
 
 const GlassModal = ({
@@ -35,6 +37,7 @@ const GlassModal = ({
   submitLabel = "Submit",
   cancelLabel = "Cancel",
   hideFooter = false,
+  contentClassName,
 }: ModalProps) => {
   const handleSubmit = async () => {
     const result = await onSubmit?.();
@@ -56,7 +59,8 @@ const GlassModal = ({
     <GLIModal open={open} onOpenChange={onOpenChange}>
       {trigger && <ModalTrigger asChild>{trigger}</ModalTrigger>}
 
-      <ModalContent variant="matte">
+      <ModalContent variant="matte" size="lg" className={clsx(contentClassName)}>
+        {!modalTitle && <ModalTitle className="sr-only">Identity verification</ModalTitle>}
         {(modalTitle || modalDescription) && (
           <ModalHeader>
             {modalTitle && <ModalTitle>{modalTitle}</ModalTitle>}

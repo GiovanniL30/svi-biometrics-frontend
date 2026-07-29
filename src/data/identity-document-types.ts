@@ -1,0 +1,17 @@
+export const identityDocumentTypes = [
+  { value: "0", label: "Others" },
+  { value: "1", label: "Passport" },
+  { value: "2", label: "National ID (ePhilID)" },
+  { value: "3", label: "National ID (PhilID Card)" },
+  { value: "4", label: "UMID" },
+  { value: "5", label: "PRC ID" },
+  { value: "6", label: "SSS ID" },
+  { value: "7", label: "GSIS ID" },
+  { value: "8", label: "TIN Card" },
+  { value: "9", label: "PWD ID" },
+  { value: "10", label: "Senior Citizen ID" },
+  { value: "11", label: "PhilHealth ID" },
+  { value: "12", label: "Postal ID" },
+  { value: "13", label: "Driver’s License" },
+  { value: "14", label: "Bataeno Pass" },
+] as const;
