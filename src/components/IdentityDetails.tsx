@@ -3,6 +3,7 @@ import { useVerificationStore, type IdentitySection } from "../store/verificatio
 import AppButton from "./ui/button";
 import GlassInput from "./ui/input";
 import GlassSelect from "./ui/select";
+import VerificationProgress from "./VerificationProgress";
 
 const sections: Array<{ value: IdentitySection; label: string }> = [
   { value: "id_details", label: "ID Details" },
@@ -33,11 +34,6 @@ const IdentityDetails = () => {
   const canContinue = isIdDetails ? isIdDetailsComplete : isDemographicDetailsComplete;
 
   const handleContinue = () => {
-    if (isIdDetails) {
-      setIdentitySection("demographic_details");
-      return;
-    }
-
     setScreen("review_consent");
   };
 
@@ -56,27 +52,7 @@ const IdentityDetails = () => {
           </div>
         </div>
 
-        <ol className="flex items-center gap-2.5" aria-label="Verification progress">
-          {[1, 2, 3].map((step) => (
-            <li key={step} className="flex items-center gap-2.5">
-              <span
-                className={
-                  step === 1
-                    ? "grid size-11 place-items-center rounded-full bg-linear-to-r from-[#7157ff] to-[#187cff] text-lg font-semibold shadow-[0_0_24px_rgba(103,91,255,0.5)]"
-                    : "grid size-10 place-items-center rounded-full bg-white text-base font-semibold text-neutral-700"
-                }
-                aria-current={step === 1 ? "step" : undefined}
-              >
-                {step}
-              </span>
-              {step < 3 && (
-                <span
-                  className={`h-1.5 w-10 rounded-full ${step === 1 ? "bg-[#6787df]" : "bg-white"}`}
-                />
-              )}
-            </li>
-          ))}
-        </ol>
+        <VerificationProgress activeStep={1} />
       </header>
 
       <div className="mt-8">

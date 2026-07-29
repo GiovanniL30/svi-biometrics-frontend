@@ -24,12 +24,14 @@ interface VerificationState {
   idTypeCode: string;
   idNumber: string;
   demographicDetails: DemographicDetails;
+  hasConsented: boolean;
   setOpen: (isOpen: boolean) => void;
   setScreen: (screen: VerificationScreen) => void;
   setIdentitySection: (section: IdentitySection) => void;
   setIdTypeCode: (idTypeCode: string) => void;
   setIdNumber: (idNumber: string) => void;
   updateDemographicDetails: (details: Partial<DemographicDetails>) => void;
+  setHasConsented: (hasConsented: boolean) => void;
   reset: () => void;
 }
 
@@ -45,6 +47,7 @@ const initialState = {
     lastName: "",
     birthdate: "",
   },
+  hasConsented: false,
 };
 
 export const useVerificationStore = create<VerificationState>((set) => ({
@@ -58,5 +61,6 @@ export const useVerificationStore = create<VerificationState>((set) => ({
     set((state) => ({
       demographicDetails: { ...state.demographicDetails, ...details },
     })),
+  setHasConsented: (hasConsented) => set({ hasConsented }),
   reset: () => set(initialState),
 }));
