@@ -157,7 +157,7 @@ const ReviewAndConsent = () => {
           type="button"
           className="min-w-48"
           disabled={!hasConsented}
-          onClick={() => setScreen("face_capture")}
+          onClick={() => setScreen("camera_preparation")}
         >
           Confirm and Continue
         </AppButton>

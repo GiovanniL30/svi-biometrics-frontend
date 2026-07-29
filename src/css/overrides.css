@@ -10,3 +10,27 @@ div[role="dialog"] > button.absolute.right-3.top-3 {
 .glass-input {
   --color-foreground: #fff;
 }
+
+.camera-preparation-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.camera-preparation-preview {
+  width: 100%;
+  min-height: 16rem;
+}
+
+@media (min-width: 640px) {
+  .camera-preparation-layout {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: center;
+  }
+
+  .camera-preparation-preview {
+    width: 20rem;
+    min-height: 0;
+    aspect-ratio: 1;
+    justify-self: end;
+  }
+}

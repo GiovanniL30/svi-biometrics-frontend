@@ -1,4 +1,5 @@
 import image2 from "./assets/image2.svg";
+import CameraPreparation from "./components/CameraPreparation";
 import FaceCaptureAndLiveness from "./components/FaceCaptureAndLiveness";
 import IdentityDetails from "./components/IdentityDetails";
 import ReviewAndConsent from "./components/ReviewAndConsent";
@@ -15,6 +16,7 @@ import {
 const screens: Record<VerificationScreen, React.ReactNode> = {
   identity: <IdentityDetails />,
   review_consent: <ReviewAndConsent />,
+  camera_preparation: <CameraPreparation />,
   face_capture: <FaceCaptureAndLiveness />,
   loading: <VerficationLoading />,
   success: <Sucess />,

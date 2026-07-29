@@ -3,6 +3,7 @@ import { create } from "zustand";
 export type VerificationScreen =
   | "identity"
   | "review_consent"
+  | "camera_preparation"
   | "face_capture"
   | "loading"
   | "success"
