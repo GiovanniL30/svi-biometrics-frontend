@@ -26,6 +26,7 @@ interface VerificationState {
   idNumber: string;
   demographicDetails: DemographicDetails;
   hasConsented: boolean;
+  faceCapture: Blob | null;
   setOpen: (isOpen: boolean) => void;
   setScreen: (screen: VerificationScreen) => void;
   setIdentitySection: (section: IdentitySection) => void;
@@ -33,6 +34,7 @@ interface VerificationState {
   setIdNumber: (idNumber: string) => void;
   updateDemographicDetails: (details: Partial<DemographicDetails>) => void;
   setHasConsented: (hasConsented: boolean) => void;
+  setFaceCapture: (faceCapture: Blob | null) => void;
   reset: () => void;
 }
 
@@ -49,6 +51,7 @@ const initialState = {
     birthdate: "",
   },
   hasConsented: false,
+  faceCapture: null,
 };
 
 export const useVerificationStore = create<VerificationState>((set) => ({
@@ -63,5 +66,6 @@ export const useVerificationStore = create<VerificationState>((set) => ({
       demographicDetails: { ...state.demographicDetails, ...details },
     })),
   setHasConsented: (hasConsented) => set({ hasConsented }),
+  setFaceCapture: (faceCapture) => set({ faceCapture }),
   reset: () => set(initialState),
 }));

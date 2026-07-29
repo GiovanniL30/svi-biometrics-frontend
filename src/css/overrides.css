@@ -34,3 +34,34 @@ div[role="dialog"] > button.absolute.right-3.top-3 {
     justify-self: end;
   }
 }
+
+.face-position-guide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(11rem, 38%, 19rem);
+  height: 82%;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border: 3px solid rgb(255 255 255 / 0.85);
+  border-radius: 50%;
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.28);
+  pointer-events: none;
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.face-position-guide[data-positioned="true"] {
+  border-color: rgb(110 231 183);
+  box-shadow:
+    0 0 0 9999px rgb(0 0 0 / 0.22),
+    0 0 28px rgb(110 231 183 / 0.45);
+}
+
+.face-position-guide-inner {
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 50%;
+}
