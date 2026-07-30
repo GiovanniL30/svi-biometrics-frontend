@@ -34,6 +34,10 @@ const App = () => {
       return;
     }
 
+    if (screen === "loading") {
+      return;
+    }
+
     reset();
   };
 
@@ -47,7 +51,13 @@ const App = () => {
         open={isOpen}
         onOpenChange={handleOpenChange}
         hideFooter
-        contentClassName="w-[min(92vw,56rem)]! max-w-none! p-6! sm:p-8!"
+        contentClassName={
+          screen === "loading" || screen === "success"
+            ? "w-[min(92vw,35rem)]! max-w-none! rounded-[2rem]! border-white/30! bg-white/6! p-0!"
+            : screen === "failed"
+              ? "max-h-[calc(100vh-2rem)] w-[min(92vw,40rem)]! max-w-none! overflow-y-auto rounded-[2rem]! border-white/30! bg-white/6! p-0!"
+              : "w-[min(92vw,56rem)]! max-w-none! p-6! sm:p-8!"
+        }
       >
         <Screen />
       </GlassModal>
