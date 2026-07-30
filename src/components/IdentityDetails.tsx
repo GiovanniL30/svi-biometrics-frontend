@@ -31,7 +31,11 @@ const IdentityDetails = () => {
       demographicDetails.lastName.trim() &&
       demographicDetails.birthdate,
   );
-  const canContinue = isIdDetails ? isIdDetailsComplete : isDemographicDetailsComplete;
+  const sectionCompletion: Record<IdentitySection, boolean> = {
+    id_details: isIdDetailsComplete,
+    demographic_details: isDemographicDetailsComplete,
+  };
+  const canContinue = sectionCompletion[identitySection];
 
   const handleContinue = () => {
     setScreen("review_consent");
@@ -96,6 +100,7 @@ const IdentityDetails = () => {
             <span className="mb-2 block text-sm font-medium">ID Type</span>
             <GlassSelect
               size="lg"
+              variant="liquid"
               options={[...identityDocumentTypes]}
               placeholder="Select an ID type"
               value={idTypeCode}
@@ -137,7 +142,7 @@ const IdentityDetails = () => {
 
           <label className="block">
             <span className="mb-2 block text-sm font-medium">
-              Middle Name <span className="font-normal text-white/55">(optional)</span>
+              Middle Name
             </span>
             <GlassInput
               size="lg"

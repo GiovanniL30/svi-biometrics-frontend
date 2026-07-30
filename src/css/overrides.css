@@ -11,6 +11,28 @@ div[role="dialog"] > button.absolute.right-3.top-3 {
   --color-foreground: #fff;
 }
 
+.glass-input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 1;
+  cursor: pointer;
+}
+
+/* Keep the select field translucent while giving its native dropdown choices
+   an opaque grey background for readability. */
+.glass-select {
+  appearance: none;
+  padding-right: 2.75rem !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.875rem center !important;
+  background-size: 1rem 1rem !important;
+}
+
+.glass-select option {
+  color: #fff;
+  background-color: #374151;
+}
+
 .camera-preparation-layout {
   display: grid;
   gap: 1.5rem;

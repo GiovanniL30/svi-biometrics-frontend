@@ -9,8 +9,12 @@ const GlassSelect = React.forwardRef<HTMLSelectElement, GlassSelectProps>(
     <Select
       ref={ref}
       variant={variant}
-      className={clsx("w-full border-white/70! text-white!", className)}
-      style={{ colorScheme: "dark", backgroundColor: "rgb(0 0 0 / 0.2)", ...style }}
+      className={clsx("glass-select w-full border-white/70! text-white!", className)}
+      style={{
+        colorScheme: "dark",
+        backgroundColor: "rgb(0 0 0 / 0.2)",
+        ...style,
+      }}
       {...props}
     />
   ),

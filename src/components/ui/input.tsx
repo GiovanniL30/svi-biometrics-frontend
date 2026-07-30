@@ -10,8 +10,13 @@ const GlassInput = React.forwardRef<React.ComponentRef<typeof Input>, GlassInput
       <Input
         ref={ref}
         variant={variant}
-        className={clsx("bg-none text-white placeholder:text-white/70!", className)}
-        style={{ color: "#fff", WebkitTextFillColor: "#fff",backgroundColor: "rgb(0 0 0 / 0.1)", ...style }}
+        className={clsx("glass-input bg-none text-white placeholder:text-white/70!", className)}
+        style={{
+          color: "#fff",
+          WebkitTextFillColor: "#fff",
+          backgroundColor: "rgb(0 0 0 / 0.1)",
+          ...style,
+        }}
         {...props}
       />
     );
