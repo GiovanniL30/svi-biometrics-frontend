@@ -1,77 +1,53 @@
-# React + TypeScript + Vite
+# SVI-Biometrics
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based identity verification (KYC) wizard with face/liveness detection.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Framework:** React 19, TypeScript 6, Vite 8
+- **UI Library:** Glin UI (`@glinui/ui`, `@glinui/tokens`)
+- **Styling:** Tailwind CSS v4
+- **State Management:** Zustand
 
-## React Compiler
+## Theming & Styling
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+The project uses **Glin UI** as the base component library, building on top of it with custom wrappers and overrides.
 
-Note: This will impact Vite dev & build performances.
+### Typography
 
-## Expanding the ESLint configuration
+- **Font Family:** SF Pro (local OTF files in `src/fonts/SF_Pro/`) — regular, medium, bold, and italic variants
+- **Font Scaling:** Defined by Glin tokens (`@glinui/tokens/theme.css`)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Colors
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Primary Gradient:** `#7C5CFF` to `#0F77FF` (linear gradient used on buttons and active progress steps)
+- **Accent Blue:** `#8CA6FF`, `#9BB0FF` (labels and links)
+- **Success Green:** `rgb(110 231 183)` (face guide when face is positioned)
+- **Glass Surface:** White at various opacities (5–15%) on dark backgrounds with backdrop blur
+- **Overlay:** Semi-transparent black (`rgba(0 0 0 / 0.28)`) for the face guide cutout
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### CSS Overrides (`src/css/overrides.css`)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Built on top of Glin UI classes:
 
-```
+- Removes Glin's modal dark backdrop overlay so the background image remains fully visible
+- Replaces modal backdrop blur with custom `10px` blur on `[role="dialog"]`
+- Hides Glin's default close button on the modal
+- Adds the oval face-positioning guide overlay with animated border color transitions
+- Defines the camera preparation two-column layout (tips + camera preview)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## How It Works
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+A single-page modal wizard driven by a Zustand store with 7 screens:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. **Identity Details** — User selects an ID type (Philippine government ID) and enters the ID number, then fills in demographic details (name, birthdate).
+2. **Review & Consent** — User reviews entered information and checks a consent checkbox for facial data processing.
+3. **Camera Preparation** — Displays preparation tips before the face scan.
+4. **Face Capture & Liveness** — Opens the front-facing camera, detects face position using the browser's `FaceDetector` API (Chromium), and captures a JPEG frame when the face is properly positioned.
+5. **Loading** — Placeholder screen (simulates verification processing).
+6. **Success** — Placeholder screen (verification passed).
+7. **Failed** — Placeholder screen (verification failed).
 
-```
+Navigation between screens is managed by `useVerificationStore` Zustand store. The captured face blob, identity details, and consent status are all held in the store and reset when the modal closes.
+
+The 3-step progress indicator (visible in screens 1–3) tracks identity entry, review, and face capture phases.
