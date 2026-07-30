@@ -73,7 +73,7 @@ const Failed = () => {
   };
 
   return (
-    <section className="text-center text-white sm:px-10 sm:py-12">
+    <section className="max-h-[calc(100dvh-4rem)] overflow-x-hidden overflow-y-auto overscroll-contain text-center text-white sm:px-10 sm:py-5">
       <ErrorIcon />
 
       <h1 className="mt-3 text-3xl font-semibold tracking-tight">Verification Failed</h1>
@@ -81,7 +81,7 @@ const Failed = () => {
         ERROR CODE: BV-003
       </p>
 
-      <div className="mt-6 space-y-6 text-left">
+      <div className="mt-5 space-y-4 text-left">
         {failureReasons.map((reason) => (
           <article
             key={reason.title}
@@ -92,13 +92,13 @@ const Failed = () => {
             </div>
             <div className="min-w-0">
               <h2 className="text-md font-medium">{reason.title}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-white/75">{reason.description}</p>
+              <p className="text-sm text-white/75">{reason.description}</p>
             </div>
           </article>
         ))}
       </div>
 
-      <div className="mt-8 flex flex-col items-center">
+      <div className="mt-5 flex flex-col items-center">
         <AppButton
           type="button"
           className="w-full rounded-full! text-base font-semibold"
@@ -117,7 +117,7 @@ const Failed = () => {
 
         <button
           type="button"
-          className="mt-7 cursor-pointer text-xs font-medium text-white/85 transition-colors hover:text-white"
+          className="mt-4 cursor-pointer text-xs font-medium text-white/85 transition-colors hover:text-white"
           onClick={reset}
         >
           Exit Verification
