@@ -1,4 +1,5 @@
 import image2 from "./assets/image2.svg";
+import type { ComponentType } from "react";
 import CameraPreparation from "./components/CameraPreparation";
 import FaceCaptureAndLiveness from "./components/FaceCaptureAndLiveness";
 import IdentityDetails from "./components/IdentityDetails";
@@ -13,18 +14,19 @@ import {
   type VerificationScreen,
 } from "./store/verification-store";
 
-const screens: Record<VerificationScreen, React.ReactNode> = {
-  identity: <IdentityDetails />,
-  review_consent: <ReviewAndConsent />,
-  camera_preparation: <CameraPreparation />,
-  face_capture: <FaceCaptureAndLiveness />,
-  loading: <VerficationLoading />,
-  success: <Sucess />,
-  failed: <Failed />,
+const screens: Record<VerificationScreen, ComponentType> = {
+  identity: IdentityDetails,
+  review_consent: ReviewAndConsent,
+  camera_preparation: CameraPreparation,
+  face_capture: FaceCaptureAndLiveness,
+  loading: VerficationLoading,
+  success: Sucess,
+  failed: Failed,
 };
 
 const App = () => {
   const { isOpen, screen, setOpen, reset } = useVerificationStore();
+  const Screen = screens[screen];
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (nextOpen) {
@@ -47,7 +49,7 @@ const App = () => {
         hideFooter
         contentClassName="w-[min(92vw,56rem)]! max-w-none! p-6! sm:p-8!"
       >
-        {screens[screen]}
+        <Screen />
       </GlassModal>
     </main>
   );

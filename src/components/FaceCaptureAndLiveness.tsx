@@ -257,6 +257,17 @@ const FaceCaptureAndLiveness = () => {
         >
           Cancel
         </AppButton>
+        {/* TEMPORARY DEVELOPMENT CONTROL:
+            Remove this button before production. It bypasses camera capture so the
+            remaining verification screens can be developed without camera access. */}
+        <AppButton
+          type="button"
+          variant="ghost"
+          className="min-w-32 border border-amber-300/40 bg-amber-300/10! text-amber-100!"
+          onClick={() => setScreen("loading")}
+        >
+          Skip for now
+        </AppButton>
         {cameraStatus !== "error" && (
           <AppButton
             type="button"
