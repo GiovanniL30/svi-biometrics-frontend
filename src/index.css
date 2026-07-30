@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@glinui/tokens/theme.css";
+@source "../node_modules/@glinui/ui/dist";
 
 @font-face {
   font-family: "SF Pro";
@@ -71,4 +73,30 @@ body,
 
 body {
   @apply font-sans antialiased;
+}
+
+/* Remove Glin UI modal overlay backdrop blur so background remains visible */
+/* Targets Tailwind's generated class name used by the library */
+.backdrop-blur-\[2px\] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Also guard against other backdrop-blur values used by the library */
+.backdrop-blur-\[40px\], .backdrop-blur-xl, .backdrop-blur-\[28px\] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Remove darkening overlay added by Glin UI modal */
+/* Matches classes that include the radial-gradient background used by the overlay */
+[class*="radial-gradient(circle_at_top"] {
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+}
+
+/* Fallback: target common overlay selectors to ensure no dark tint */
+.fixed.inset-0.z-50[role], .fixed.inset-0.z-50 {
+  background: transparent !important;
 }
